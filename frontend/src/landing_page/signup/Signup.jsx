@@ -8,7 +8,7 @@ import {
   InputAdornment,
   Button,
 } from "@mui/material";
-import { Visibility, VisibilityOff} from "@mui/icons-material";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 import axios from "axios";
 // import { useNavigate } from "react-router-dom";
 function Signup() {
@@ -22,7 +22,7 @@ function Signup() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
-    // const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -37,22 +37,22 @@ function Signup() {
         // SIGNUP API
         const res = await axios.post("http://localhost:4000/signup", formData);
         setMessage(res.data.message);
-              setFormData({ name: "", email: "", password: "" });
+        setFormData({ name: "", email: "", password: "" });
         setTimeout(() => {
-            setIsSignup(false);
-        },500);
-        
-
+          setIsSignup(false);
+        }, 500);
       } else {
         // LOGIN API
         const res = await axios.post("http://localhost:4000/login", {
           email: formData.email,
           password: formData.password,
         });
-        setMessage(res.data.message); 
-        localStorage.setItem("token", res.data.token);
-        //  navigate("/dashboard"); // Redirect to dashboard after successful login
-        window.location.href = "http://localhost:5174";
+        setMessage(res.data.message);
+
+        const token = res.data.token;
+        const user = res.data.user;
+
+        window.location.href = `http://localhost:5174/?token=${encodeURIComponent(token)}&name=${encodeURIComponent(user.name)}&email=${encodeURIComponent(user.email)}`;
       }
 
       setFormData({ name: "", email: "", password: "" });
@@ -76,7 +76,6 @@ function Signup() {
         </Typography>
 
         <form onSubmit={handleSubmit}>
-          
           {/* Show Name only in Signup */}
           {isSignup && (
             <TextField

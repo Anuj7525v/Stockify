@@ -1,10 +1,16 @@
-import  { useState } from "react";
+import  { useState } from "react"; 
 
 import { Link } from "react-router-dom";
+import "./menu.css";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+
+  const user = JSON.parse(localStorage.getItem("user")) || {
+    name: "User",
+    email: "",
+  };
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
@@ -14,6 +20,22 @@ const Menu = () => {
      const handleProfileClick = () => {
     setIsProfileDropdownOpen(!isProfileDropdownOpen);
   };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "http://localhost:5173";
+  };
+
+   // User ke naam ke first 2 letters
+  const avatarText = user.name
+    ? user.name
+        .split(" ")
+        .map((word) => word[0])
+        .join("")
+        .substring(0, 2)
+        .toUpperCase()
+    : "US";
 
   const menuClass = "menu";
   const activeMenuClass = "menu selected";
@@ -91,10 +113,22 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
+
         <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+          <div className="avatar">{avatarText}</div>
+          <p className="username">{user.name}</p>
         </div>
+       
+       {/* PROFILE DROPDOWN */}
+        {isProfileDropdownOpen && (
+          <div className="profile-dropdown">
+            <p>{user.email}</p>
+
+            <button onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
