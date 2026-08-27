@@ -9,7 +9,7 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allholdings").then((res) => {
+    axios.get(`${import.meta.env.VITE_Stockify_dashboard_URL}/allholdings`).then((res) => {
       // console.log(res.data);
       setAllHoldings(res.data);
     });

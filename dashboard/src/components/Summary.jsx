@@ -1,9 +1,11 @@
 
 const Summary = () => {
+  const user = JSON.parse(localStorage.getItem("user")) || { name: "User" };
+  console.log(user.name);
   return (
     <>
       <div className="username">
-        <h6>Hi, User!</h6>
+        <h6>Hi,{user.name}!</h6>
         <hr className="divider" />
       </div>
 

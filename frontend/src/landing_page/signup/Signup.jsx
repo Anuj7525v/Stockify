@@ -35,7 +35,7 @@ function Signup() {
     try {
       if (isSignup) {
         // SIGNUP API
-        const res = await axios.post("http://localhost:4000/signup", formData);
+        const res = await axios.post(`${import.meta.env.VITE_STOCKIFY_URL}/signup`, formData);
         setMessage(res.data.message);
         setFormData({ name: "", email: "", password: "" });
         setTimeout(() => {
@@ -43,7 +43,7 @@ function Signup() {
         }, 500);
       } else {
         // LOGIN API
-        const res = await axios.post("http://localhost:4000/login", {
+        const res = await axios.post(`${import.meta.env.VITE_STOCKIFY_URL}/login`, {
           email: formData.email,
           password: formData.password,
         });
@@ -52,7 +52,7 @@ function Signup() {
         const token = res.data.token;
         const user = res.data.user;
 
-        window.location.href = `http://localhost:5174/?token=${encodeURIComponent(token)}&name=${encodeURIComponent(user.name)}&email=${encodeURIComponent(user.email)}`;
+        window.location.href = `${import.meta.env.VITE_DASHBOARD_URL}/?token=${encodeURIComponent(token)}&name=${encodeURIComponent(user.name)}&email=${encodeURIComponent(user.email)}`;
       }
 
       setFormData({ name: "", email: "", password: "" });
