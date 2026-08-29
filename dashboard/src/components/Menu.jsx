@@ -2,6 +2,7 @@ import  { useState } from "react";
 
 import { Link } from "react-router-dom";
 import "./menu.css";
+import stockify_logo from "../img/stockify_logo.png";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
@@ -42,7 +43,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src="../img/stockify_logo.png" style={{ width: "50px" }} />
+      <img src={stockify_logo} style={{ width: "50px" }} />
       <div className="menus">
         <ul>
           <li>
