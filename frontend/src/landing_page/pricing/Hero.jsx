@@ -1,4 +1,7 @@
 import React from 'react';
+import pricing0 from "../../img/pricing0.svg";
+import intradayTrades from "../../img/intradayTrades.svg";
+import pricingEquity from "../../img/pricingEquity.svg";
 
 
 function Hero() {
@@ -12,7 +15,7 @@ function Hero() {
       </div>
       <div className="row p-5 mt-5 text-center">
         <div className="col-4 p-4">
-          <img src="src/img/pricing0.svg" />
+          <img src={pricing0} />
           <h1 className="fs-3">Free equity delivery</h1>
           <p className="text-muted">
             All equity delivery investments (NSE, BSE), are absolutely free — ₹
@@ -20,7 +23,7 @@ function Hero() {
           </p>
         </div>
         <div className="col-4 p-4">
-          <img src="src/img/intradayTrades.svg" />
+          <img src={intradayTrades} />
           <h1 className="fs-3">Intraday and F&O trades</h1>
           <p className="text-muted">
             Flat Rs. 20 or 0.03% (whichever is lower) per executed order on
@@ -28,7 +31,7 @@ function Hero() {
           </p>
         </div>
         <div className="col-4 p-4">
-          <img src="src/img/pricingEquity.svg" />
+          <img src={pricingEquity} />
           <h1 className="fs-3">Free direct MF</h1>
           <p className="text-muted">
             All direct mutual fund investments are absolutely free — ₹ 0

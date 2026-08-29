@@ -1,4 +1,5 @@
 import React from "react";
+import ecosystem from "../../img/ecosystem.png";
 
 function Stats() {
   return (
@@ -31,7 +32,7 @@ function Stats() {
             </p>
           </div>
         <div className="col-6 p-5">
-          <img src="/src/img/ecosystem.png" style={{ width: "90%" }} />
+          <img src={ecosystem} style={{ width: "90%" }} />
           <div className="text-center">
             <a href="" className="mx-5" style={{ textDecoration: "none" }}>
               Explore our products{" "}

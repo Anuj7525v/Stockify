@@ -1,11 +1,12 @@
 import React from "react";
+import homeHero from "../../img/homeHero.png";
 
 function Hero() {
   return (
     <>
       <div className="container p-5 mb-5">
         <div className="row text-center">
-            <img  className=" mb-5" src="/src/img/homeHero.png" alt="hero_Image"/>
+            <img  className=" mb-5" src={homeHero} alt="hero_Image"/>
          
          <h1 className="mt-5">Invest in everything</h1>
          <p>

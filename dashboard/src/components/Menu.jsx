@@ -24,7 +24,7 @@ const Menu = () => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    window.location.href = "http://localhost:5173";
+    window.location.href = import.meta.env.VITE_FRONTEND_URL;
   };
 
    // User ke naam ke first 2 letters

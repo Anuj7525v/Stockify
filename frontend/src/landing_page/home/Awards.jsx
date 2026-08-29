@@ -1,4 +1,6 @@
 import React from "react";
+import Award from "../../img/largestBroker.svg";
+import PressLogos from "../../img/pressLogos.png";
 
 function Awards() {
   return (
@@ -6,7 +8,7 @@ function Awards() {
       <div className="container mt-5">
         <div className="row">
           <div className="col-6 p-5">
-            <img src="/src/img/largestBroker.svg" alt="Awards" />
+            <img src={Award} alt="Awards" />
           </div>
           <div className="col-6 p-5 mt-5">
             <h1>Largest stock broker in India</h1>
@@ -43,7 +45,7 @@ function Awards() {
                 </ul>
               </div>
             </div>
-            <img src="/src/img/pressLogos.png" alt="pressLogos" 
+            <img src={PressLogos} alt="pressLogos" 
             style={{width:"90%"}}/>
           </div>
         </div>

@@ -1,4 +1,6 @@
 import React from 'react';
+import googlePlayBadge from "../../img/googlePlayBadge.svg";
+import appStoreBadge from "../../img/appstoreBadge.svg";
 
 
 function LeftSection({
@@ -27,11 +29,11 @@ function LeftSection({
           </div>
           <div className="mt-3">
             <a href={googlePlay}>
-              <img src="src/img/googlePlayBadge.svg" />
+              <img src={googlePlayBadge} />
             </a>
             <a href={appStore}>
               <img
-                src="src/img/appstoreBadge.svg"
+                src={appStoreBadge}
                 style={{ marginLeft: "50px" }}
               />
             </a>

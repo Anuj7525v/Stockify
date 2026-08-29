@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import logo from "../img/logo.svg";
 
 function Navbar() {
   return (
@@ -10,7 +11,7 @@ function Navbar() {
       >
         <div className="container p-2">
           <Link className="navbar-brand" to="/">
-            <img src="src/img/logo.svg" style={{ width: "25%" }} alt="Logo" />
+            <img src={logo} style={{ width: "25%" }} alt="Logo" />
           </Link>
           <button
             className="navbar-toggler"

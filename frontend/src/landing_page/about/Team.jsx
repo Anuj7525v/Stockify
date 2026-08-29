@@ -1,4 +1,5 @@
 import React from 'react';
+import profilePic from '../../img/nithinKamath.jpg';
 
 
 function Team() {
@@ -14,7 +15,7 @@ function Team() {
       >
         <div className="col-6 p-3 text-center">
           <img
-            src="/src/img/nithinKamath.jpg"
+            src={profilePic}
             style={{ borderRadius: "100%", width: "50%" }}
           />
           <h4 className="mt-5">Nithin Kamath</h4>
