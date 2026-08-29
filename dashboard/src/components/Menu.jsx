@@ -43,7 +43,7 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src={stockify_logo} style={{ width: "50px" }} />
+      <img src={stockify_logo} style={{ width: "100px" }} />
       <div className="menus">
         <ul>
           <li>
